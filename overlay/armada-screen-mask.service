@@ -1,0 +1,16 @@
+[Unit]
+Description=Armada screen mask (gamescope final composition / Wayland)
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+Environment=XDG_RUNTIME_DIR=%t
+Environment=ARMADA_SCREEN_MASK_SETTINGS=%h/homebrew/settings/armada-screen-mask/settings.json
+Environment=ARMADA_SCREEN_MASK_STATUS=%t/armada-screen-mask-status.json
+ExecStart=/usr/bin/python3 %h/homebrew/plugins/armada-screen-mask/overlay/overlay.py
+Restart=always
+RestartSec=250ms
+TimeoutStopSec=2s
+
+[Install]
+WantedBy=default.target

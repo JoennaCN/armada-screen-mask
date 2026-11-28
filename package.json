@@ -1,0 +1,27 @@
+{
+  "name": "armada-screen-mask",
+  "version": "0.7.3",
+  "description": "Decky plugin with gamescope final-composition and Wayland screen-mask backends",
+  "type": "module",
+  "scripts": {
+    "build": "rollup -c",
+    "watch": "rollup -c -w",
+    "test": "node --test tests/mask.test.ts",
+    "test:overlay": "python3 -m unittest discover -s tests",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.test.json"
+  },
+  "dependencies": {
+    "@decky/api": "1.1.3",
+    "@decky/ui": "4.11.6"
+  },
+  "devDependencies": {
+    "@decky/rollup": "1.0.2",
+    "@types/node": "^24.19.2",
+    "@types/react": "19.2.17",
+    "@types/react-dom": "19.2.3",
+    "rollup": "npm:@rollup/wasm-node@4.62.0",
+    "typescript": "5.9.3",
+    "ws": "^8.23.0"
+  },
+  "license": "MIT"
+}
